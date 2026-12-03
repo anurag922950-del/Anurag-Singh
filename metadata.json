@@ -1,0 +1,6 @@
+{
+  "name": "Her Little World",
+  "description": "A personalized pastel pink and cream 3D flower garden, animated friendship letter, memory wall, and secret gift box surprise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

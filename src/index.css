@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-cream: #FFF8F5;
+  --color-blush: #FCE7EC;
+  --color-petal: #F4A7B9;
+  --color-rose-deep: #C85A7C;
+  --color-ink: #4A2535;
+  --color-ink-muted: #7D5666;
+  --color-gold: #D4A36A;
+  --color-sage: #7A9E82;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFF8F5;
+    color: #4A2535;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 48px), 108vh, 0) rotate(var(--spin-deg, 240deg)) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 0px), -220px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes softGlow {
+  0%,
+  100% {
+    box-shadow: 0 10px 30px -6px rgba(216, 108, 138, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+  }
+  50% {
+    box-shadow: 0 16px 40px -4px rgba(216, 108, 138, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.9) inset;
+  }
+}
+
+@keyframes gentleBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.animate-float-petal {
+  animation: floatPetal var(--duration, 11s) linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-float-heart {
+  animation: floatHeart var(--duration, 2.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-soft-glow {
+  animation: softGlow 3s ease-in-out infinite;
+}
+
+.animate-gentle-bob {
+  animation: gentleBob 4.2s ease-in-out infinite;
+}
+
+.glass-surface {
+  background: rgba(255, 250, 248, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 14px 36px -12px rgba(122, 62, 84, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Safe solid-rgba surface for overlays sitting above active WebGL canvases */
+.webgl-hud-surface {
+  background: rgba(255, 248, 245, 0.92);
+  border: 1px solid rgba(232, 185, 198, 0.65);
+  box-shadow: 0 12px 30px -10px rgba(74, 37, 53, 0.16);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-petal,
+  .animate-float-heart,
+  .animate-soft-glow,
+  .animate-gentle-bob {
+    animation: none !important;
+  }
+}
